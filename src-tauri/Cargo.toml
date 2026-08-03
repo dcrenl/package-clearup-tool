@@ -1,0 +1,24 @@
+[package]
+name = "package-clearup-tool"
+version = "0.1.0"
+description = "查看和清理常见编程包管理器缓存的桌面工具"
+authors = ["you"]
+edition = "2021"
+rust-version = "1.77"
+
+[lib]
+name = "package_clearup_tool_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+walkdir = "2.5"
+
+[features]
+# 在 release 下去除 console 日志
+custom-protocol = ["tauri/custom-protocol"]
