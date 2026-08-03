@@ -71,6 +71,38 @@ body {
   height: 100vh;
 }
 
+.app-footer {
+  padding: 10px 24px;
+  border-top: 1px solid var(--border);
+  background: var(--bg-card);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11px;
+  color: var(--text-dim);
+  flex-shrink: 0;
+}
+
+.footer-links {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.footer-links a {
+  color: var(--text-dim);
+  text-decoration: none;
+  transition: color 0.15s;
+}
+
+.footer-links a:hover {
+  color: var(--primary);
+}
+
+.footer-links .sep {
+  opacity: 0.5;
+}
+
 .app-header {
   padding: 14px 24px;
   border-bottom: 1px solid var(--border);

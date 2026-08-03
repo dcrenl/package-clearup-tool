@@ -24,7 +24,7 @@ const confirm = ref<{
   title: string;
   message: string;
   onConfirm: () => void;
-}>({ visible: false, title: "", message: "", onConfirm: () => {} });
+}>({ visible: false, title: "", message: "", onConfirm: () => { } });
 
 const customDlgVisible = ref(false);
 const dashboardRef = ref<InstanceType<typeof Dashboard> | null>(null);
@@ -288,7 +288,8 @@ onMounted(loadManagers);
         <span class="logo">🧹</span>
         <div>
           <h1>包清理工具</h1>
-          <p class="subtitle">查看与清理 npm / Yarn / pnpm / pip / Poetry / uv / Conda / Maven / Gradle / Cargo / Go / Composer / NuGet 缓存，支持自定义</p>
+          <p class="subtitle">查看与清理 npm / Yarn / pnpm / pip / Poetry / uv / Conda / Maven / Gradle / Cargo / Go /
+            Composer / NuGet 缓存，支持自定义</p>
         </div>
       </div>
       <div class="header-actions">
@@ -299,26 +300,16 @@ onMounted(loadManagers);
     <div class="body">
       <aside class="sidebar">
         <h2 class="sidebar-title">导航</h2>
-        <button
-          class="mgr-item"
-          :class="{ active: isOverview, overview: true }"
-          @click="selectedId = OVERVIEW_ID"
-        >
+        <button class="mgr-item" :class="{ active: isOverview, overview: true }" @click="selectedId = OVERVIEW_ID">
           <span class="mgr-name">📊 概览</span>
           <span class="mgr-desc">所有包管理器占用统计</span>
         </button>
         <h3 class="sidebar-sub">包管理器</h3>
-        <button
-          v-for="m in managers"
-          :key="m.id"
-          class="mgr-item"
-          :class="{
-            active: m.id === selectedId,
-            custom: m.custom,
-            unavailable: !isMgrAvailable(m.id)
-          }"
-          @click="selectManager(m.id)"
-        >
+        <button v-for="m in managers" :key="m.id" class="mgr-item" :class="{
+          active: m.id === selectedId,
+          custom: m.custom,
+          unavailable: !isMgrAvailable(m.id)
+        }" @click="selectManager(m.id)">
           <div class="mgr-row-top">
             <span class="mgr-name">
               {{ m.display_name }}
@@ -334,12 +325,8 @@ onMounted(loadManagers);
       </aside>
 
       <main class="main">
-        <Dashboard
-          v-show="isOverview"
-          ref="dashboardRef"
-          @select-manager="selectManager($event)"
-          @availability-updated="onAvailabilityUpdated"
-        />
+        <Dashboard v-show="isOverview" ref="dashboardRef" @select-manager="selectManager($event)"
+          @availability-updated="onAvailabilityUpdated" />
         <template v-if="!isOverview && loading">
           <div class="state state-loading">
             <div class="spinner"></div>
@@ -368,13 +355,9 @@ onMounted(loadManagers);
                 <span v-if="!info.available" class="tag tag-danger" style="margin-left:8px;">不可用</span>
               </h2>
               <p v-if="selectedManager" class="mgr-title-desc">{{ selectedManager.description }}</p>
-              <p
-                v-if="info.cache_path"
-                class="path"
-                :class="{ clickable: info.exists && info.available }"
+              <p v-if="info.cache_path" class="path" :class="{ clickable: info.exists && info.available }"
                 @click="info.exists && info.available && openPath(info.cache_path)"
-                :title="info.exists && info.available ? '点击在资源管理器中打开' : ''"
-              >
+                :title="info.exists && info.available ? '点击在资源管理器中打开' : ''">
                 {{ info.cache_path }}
               </p>
               <p v-if="!info.cache_path" class="path">（未检测到缓存路径）</p>
@@ -382,11 +365,9 @@ onMounted(loadManagers);
             </div>
             <div class="actions">
               <button class="btn btn-ghost" :disabled="cleaning" @click="refresh">刷新</button>
-              <button
-                class="btn btn-danger"
+              <button class="btn btn-danger"
                 :disabled="!info.available || !info.exists || cleaning || info.total_size === 0"
-                @click="askCleanAll"
-              >清理全部</button>
+                @click="askCleanAll">清理全部</button>
             </div>
           </div>
 
@@ -415,24 +396,11 @@ onMounted(loadManagers);
             <div class="entries-head">
               <span>条目（按大小降序）</span>
               <div class="entries-search">
-                <input
-                  v-model="searchQuery"
-                  type="text"
-                  class="search-input"
-                  placeholder="搜索条目名称或路径…"
-                />
-                <button
-                  v-if="searchQuery"
-                  class="search-clear"
-                  @click="searchQuery = ''"
-                >×</button>
+                <input v-model="searchQuery" type="text" class="search-input" placeholder="搜索条目名称或路径…" />
+                <button v-if="searchQuery" class="search-clear" @click="searchQuery = ''">×</button>
               </div>
-              <button
-                v-if="searchQuery && filteredEntries.length"
-                class="btn btn-mini btn-danger"
-                :disabled="cleaning"
-                @click="askCleanFiltered"
-              >清理搜索结果 ({{ filteredEntries.length }})</button>
+              <button v-if="searchQuery && filteredEntries.length" class="btn btn-mini btn-danger" :disabled="cleaning"
+                @click="askCleanFiltered">清理搜索结果 ({{ filteredEntries.length }})</button>
             </div>
             <div v-if="searchQuery" class="search-summary">
               匹配 {{ filteredEntries.length }} / {{ info.entries.length }} 项 · 合计 {{ formatBytes(filteredTotalSize) }}
@@ -441,7 +409,8 @@ onMounted(loadManagers);
               <li v-for="e in filteredEntries" :key="e.path" class="entry">
                 <div class="entry-main">
                   <span class="entry-name" :title="e.path">{{ e.name }}</span>
-                  <span class="entry-meta">{{ formatBytes(e.size) }} · {{ e.item_count }} 文件 · {{ formatDate(e.modified) }}</span>
+                  <span class="entry-meta">{{ formatBytes(e.size) }} · {{ e.item_count }} 文件 · {{ formatDate(e.modified)
+                    }}</span>
                 </div>
                 <button class="btn btn-mini" :disabled="cleaning" @click="askCleanEntry(e.name, e.size)">清理</button>
               </li>
@@ -457,22 +426,24 @@ onMounted(loadManagers);
       </main>
     </div>
 
-    <ConfirmDialog
-      :visible="confirm.visible"
-      :title="confirm.title"
-      :message="confirm.message"
-      @confirm="confirm.onConfirm()"
-      @cancel="confirm.visible = false"
-    />
+    <ConfirmDialog :visible="confirm.visible" :title="confirm.title" :message="confirm.message"
+      @confirm="confirm.onConfirm()" @cancel="confirm.visible = false" />
 
     <Transition name="toast">
       <div v-if="toast" class="toast" :class="toast.kind">{{ toast.msg }}</div>
     </Transition>
 
-    <CustomManagersDialog
-      :visible="customDlgVisible"
-      @close="customDlgVisible = false"
-      @saved="onCustomSaved"
-    />
+    <CustomManagersDialog :visible="customDlgVisible" @close="customDlgVisible = false" @saved="onCustomSaved" />
+
+    <footer class="app-footer">
+      <span>© 2024-2026 包清理工具 · by dcrenl </span>
+      <span class="footer-links">
+        <a href="https://tauri.app" target="_blank" rel="noopener">Tauri</a>
+        <span class="sep">·</span>
+        <a href="https://vuejs.org" target="_blank" rel="noopener">Vue</a>
+        <span class="sep">·</span>
+        <a href="https://www.rust-lang.org" target="_blank" rel="noopener">Rust</a>
+      </span>
+    </footer>
   </div>
 </template>
